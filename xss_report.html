@@ -1,0 +1,87 @@
+
+        <html>
+        <head><title>XSS Scan Summary</title></head>
+        <body>
+        <h2>Reflected XSS Scan Results</h2>
+        <table border="1" cellpadding="6" cellspacing="0">
+        <tr>
+            <th>Timestamp</th>
+            <th>Method</th>
+            <th>Parameter</th>
+            <th>Context</th>
+            <th>Injected Payload</th>
+            <th>Reflected?</th>
+        </tr>
+        
+            <tr>
+                <td>2025-11-24T14:03:46.517948</td>
+                <td>GET</td>
+                <td>q</td>
+                <td>text</td>
+                <td><code><script>alert('XSS-q-TEXT')</script></code></td>
+                <td>YES</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.522466</td>
+                <td>POST</td>
+                <td>q</td>
+                <td>text</td>
+                <td><code><script>alert('XSS-q-TEXT')</script></code></td>
+                <td>NO</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.525045</td>
+                <td>GET</td>
+                <td>q</td>
+                <td>attr</td>
+                <td><code>" onerror="alert('XSS-q-ATTR')" x="</code></td>
+                <td>YES</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.528049</td>
+                <td>POST</td>
+                <td>q</td>
+                <td>attr</td>
+                <td><code>" onerror="alert('XSS-q-ATTR')" x="</code></td>
+                <td>NO</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.530574</td>
+                <td>GET</td>
+                <td>q</td>
+                <td>attrname</td>
+                <td><code>onmouseover=alert('XSS-q-ATTRNAME')</code></td>
+                <td>YES</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.534592</td>
+                <td>POST</td>
+                <td>q</td>
+                <td>attrname</td>
+                <td><code>onmouseover=alert('XSS-q-ATTRNAME')</code></td>
+                <td>NO</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.536587</td>
+                <td>GET</td>
+                <td>q</td>
+                <td>js</td>
+                <td><code>';alert('XSS-q-JS');//</code></td>
+                <td>YES</td>
+            </tr>
+            
+            <tr>
+                <td>2025-11-24T14:03:46.540740</td>
+                <td>POST</td>
+                <td>q</td>
+                <td>js</td>
+                <td><code>';alert('XSS-q-JS');//</code></td>
+                <td>NO</td>
+            </tr>
+            </table></body></html>

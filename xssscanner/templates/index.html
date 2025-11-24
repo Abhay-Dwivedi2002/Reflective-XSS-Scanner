@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reflected XSS Test</title>
+</head>
+<body>
+    <h1>Reflected XSS Vulnerability Playground</h1>
+
+    <h2>Text Context</h2>
+    <p>You searched for: {{ q|safe }}</p>
+
+    <h2>Attribute Value Context</h2>
+    <img style="width: 380px;" src="static\Screenshot 2025-08-12 183619.png" alt="{{ q|safe }}">
+
+    <h2>Attribute Name Context</h2>
+    <div {{ q|safe }}="example">Hover or inspect this element</div>
+
+    <h2>JavaScript Context</h2>
+    <script>
+        var userInput = "{{ q|safe }}";
+        console.log("User input:", userInput);
+    </script>
+
+    <h2>Try Your Input</h2>
+    <form method="GET">
+        <input type="text" name="q" value="{{ q|safe }}">
+        <button>Submit</button>
+    </form>
+</body>
+</html>
